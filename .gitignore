@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+
+# Airflow
+airflow/logs/*
+airflow/airflow.db
+
+# dbt
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+
+# Environment
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# Terraform
+*.tfstate
+*.tfstate.*
+
+# OS
+.DS_Store
+Thumbs.db
