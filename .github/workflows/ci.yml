@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       DBT_TARGET: dev
-      DBT_PROFILES_DIR: ./dbt_project
+      DBT_PROFILES_DIR: .
 
       SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
       SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
@@ -74,6 +74,13 @@ jobs:
       - name: Install dbt Dependencies
         working-directory: dbt_project
         run: dbt deps
+
+      - name: Verify dbt Configuration
+        working-directory: dbt_project
+        run: |
+          pwd
+          ls -la
+          dbt debug
 
       - name: Parse dbt Project
         working-directory: dbt_project
