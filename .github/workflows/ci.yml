@@ -14,6 +14,17 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      DBT_TARGET: dev
+      DBT_PROFILES_DIR: ./dbt_project
+
+      SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+      SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+      SNOWFLAKE_PASSWORD: ${{ secrets.SNOWFLAKE_PASSWORD }}
+      SNOWFLAKE_ROLE: ${{ secrets.SNOWFLAKE_ROLE }}
+      SNOWFLAKE_DATABASE: ${{ secrets.SNOWFLAKE_DATABASE }}
+      SNOWFLAKE_WAREHOUSE: ${{ secrets.SNOWFLAKE_WAREHOUSE }}
+      SNOWFLAKE_SCHEMA: ${{ secrets.SNOWFLAKE_SCHEMA }}
 
     steps:
       - name: Checkout Repository
@@ -41,15 +52,29 @@ jobs:
           ruff check .
 
       - name: Validate DAGs
+        run: python -m compileall airflow
+
+      - name: Verify dbt Profile
         run: |
-          python -m py_compile airflow/**/*.py
+          ls -la dbt_project
+          test -f dbt_project/profiles.yml
+          echo "profiles.yml found"
+
+      - name: Verify Snowflake Secrets
+        run: |
+          test -n "$SNOWFLAKE_ACCOUNT"
+          test -n "$SNOWFLAKE_USER"
+          test -n "$SNOWFLAKE_PASSWORD"
+          test -n "$SNOWFLAKE_ROLE"
+          test -n "$SNOWFLAKE_DATABASE"
+          test -n "$SNOWFLAKE_WAREHOUSE"
+          test -n "$SNOWFLAKE_SCHEMA"
+          echo "Snowflake secrets loaded successfully."
 
       - name: Install dbt Dependencies
-        run: |
-          cd dbt_project
-          dbt deps
+        working-directory: dbt_project
+        run: dbt deps
 
       - name: Parse dbt Project
-        run: |
-          cd dbt_project
-          dbt parse
+        working-directory: dbt_project
+        run: dbt parse
