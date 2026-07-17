@@ -255,7 +255,7 @@ module "scheduler_service" {
 
   task_definition_arn = module.scheduler_task.task_definition_arn
 
-  subnets = module.networking.private_subnet_ids
+  subnets = module.networking.public_subnet_ids
 
   security_groups = [
     module.security_groups.ecs_security_group_id

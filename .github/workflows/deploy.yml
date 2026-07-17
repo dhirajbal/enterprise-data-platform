@@ -153,11 +153,23 @@ jobs:
 
           echo "TASK_ARN=$TASK_ARN" >> $GITHUB_ENV
 
+      - name: Print Task Details
+        run: |
+          aws ecs describe-tasks \
+            --cluster "$CLUSTER_NAME" \
+            --tasks "$TASK_ARN"
+
       - name: Wait for Init Task
         run: |
           aws ecs wait tasks-stopped \
             --cluster $CLUSTER_NAME \
             --tasks $TASK_ARN
+
+      - name: Print Task Details after waiting for tasks to stop
+        run: |
+          aws ecs describe-tasks \
+            --cluster "$CLUSTER_NAME" \
+            --tasks "$TASK_ARN"
 
       - name: Verify Init Task
         run: |
