@@ -23,6 +23,10 @@ on:
         required: true
         type: string
 
+      commit_sha:
+        required: true
+        type: string
+
 env:
   AWS_REGION: ${{ inputs.aws_region }}
   ECR_REPOSITORY: ${{ inputs.ecr_repository }}
@@ -39,11 +43,11 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
+          ref: ${{ inputs.commit_sha }}
 
       - name: Generate Image Tag
         run: |
-          echo "IMAGE_TAG=$(echo ${{ github.event.workflow_run.head_sha }} | cut -c1-7)" >> $GITHUB_ENV
+          echo "IMAGE_TAG=$(echo ${{ inputs.commit_sha }} | cut -c1-7)" >> $GITHUB_ENV
 
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4

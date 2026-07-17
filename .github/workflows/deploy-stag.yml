@@ -27,4 +27,6 @@ jobs:
 
       terraform_dir: terraform/environments/stag
 
+      commit_sha: ${{ github.event.workflow_run.head_sha }}
+
     secrets: inherit
