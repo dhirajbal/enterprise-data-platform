@@ -1,4 +1,3 @@
-from ingestion_framework.models.metadata.silver_metadata import SilverMetadata
 from dataclasses import dataclass
 
 from ingestion_framework.models.metadata.file_format_metadata import (

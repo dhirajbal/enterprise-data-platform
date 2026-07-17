@@ -4,11 +4,9 @@ Orchestrates the entire data generation pipeline with date partitioning.
 """
 
 from pathlib import Path
-from datetime import datetime
 import random
 import numpy as np
 from faker import Faker
-import pandas as pd
 
 from generators.customer_generator import (
     generate_customers_for_date,
@@ -23,10 +21,9 @@ from generators.order_item_generator import generate_order_items_for_orders
 from generators.stores import generate_stores_initial
 from generators.employees import generate_employees_initial
 
-from utils.config import load_config
 from utils.file_writer import write_parquet_by_date
 from utils.data_quality import BadDataInjector
-from utils.date_utils import date_range, get_date_partition_path, date_path_exists
+from utils.date_utils import date_range
 
 from state.state_manager import StateManager
 
@@ -193,7 +190,7 @@ class SimulationEngine:
             self.generate_day(date)
         
         print(f"\n{'='*60}")
-        print(f"✓ Data generation completed!")
+        print("✓ Data generation completed!")
         print(f"{'='*60}\n")
     
     def generate_incremental(self):

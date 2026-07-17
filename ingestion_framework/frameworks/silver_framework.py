@@ -4,9 +4,6 @@ from ingestion_framework.generators.silver.table_generator import (
     SilverTableGenerator,
 )
 
-from ingestion_framework.generators.silver.merge_generator import (
-    MergeGenerator,
-)
 
 
 class SilverFramework:

@@ -1,6 +1,6 @@
 from datetime import datetime, timedelta, date
 from pathlib import Path
-from typing import List, Tuple, Union
+from typing import List, Union
 
 
 def parse_date(date_input: Union[str, date]) -> datetime:

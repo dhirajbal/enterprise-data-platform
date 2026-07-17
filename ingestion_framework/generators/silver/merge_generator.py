@@ -1,5 +1,4 @@
 from ingestion_framework.strategies.merge.strategy_factory import MergeStrategyFactory
-from importlib import metadata
 from ingestion_framework.base.base_generator import (
     BaseGenerator,
 )

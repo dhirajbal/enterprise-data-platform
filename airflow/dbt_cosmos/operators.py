@@ -1,11 +1,10 @@
 from cosmos.operators import (
-    DbtDepsOperator,
     DbtRunOperator,
     DbtSnapshotOperator,
     DbtTestOperator,
 )
 
-from dbt_cosmos.project import PROJECT_CONFIG, PROJECT_DIR
+from dbt_cosmos.project import PROJECT_DIR
 from dbt_cosmos.profile import PROFILE_CONFIG
 from dbt_cosmos.execution import EXECUTION_CONFIG
 

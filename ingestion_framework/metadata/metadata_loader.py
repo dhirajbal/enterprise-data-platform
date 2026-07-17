@@ -1,4 +1,3 @@
-from pathlib import Path
 import yaml
 
 from ingestion_framework.config.settings import settings

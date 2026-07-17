@@ -1,7 +1,7 @@
-print("========== DAG FACTORY LOADED ==========")
-
 from airflow import DAG
 from airflow.operators.empty import EmptyOperator
+
+print("========== DAG FACTORY LOADED ==========")
 
 def create_dag(dag_id, schedule, start_date):
     print("========== CREATING DAG ==========", dag_id)

@@ -7,7 +7,6 @@ from ingestion_framework.generators.table_generator import TableGenerator
 from ingestion_framework.metadata.metadata_builder import MetadataBuilder
 from ingestion_framework.writer.sql_writer import SQLWriter
 
-from ingestion_framework.config.settings import settings
 
 with SnowflakeClient() as client:
 

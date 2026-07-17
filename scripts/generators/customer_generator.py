@@ -2,7 +2,7 @@ from faker import Faker
 import pandas as pd
 import random
 from datetime import datetime, date
-from typing import List, Union
+from typing import Union
 
 fake = Faker()
 

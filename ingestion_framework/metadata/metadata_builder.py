@@ -1,6 +1,3 @@
-from ingestion_framework.models.metadata.scd2_metadata import SCD2Metadata
-from ingestion_framework.models.metadata.watermark_metadata import WatermarkMetadata
-from ingestion_framework.models.metadata.merge_metadata import MergeMetadata
 from ingestion_framework.metadata.metadata_loader import MetadataLoader
 
 from ingestion_framework.models.metadata.dataset_metadata import (
@@ -23,9 +20,6 @@ from ingestion_framework.models.metadata.target_metadata import (
     TargetMetadata,
 )
 
-from ingestion_framework.models.metadata.silver_metadata import (
-    SilverMetadata,
-)
 
 
 class MetadataBuilder:

@@ -1,4 +1,3 @@
-from importlib import metadata
 from ingestion_framework.base.base_generator import BaseGenerator
 from ingestion_framework.config.audit_columns import AUDIT_COLUMNS
 from ingestion_framework.constants.object_types import COPY
@@ -30,7 +29,7 @@ class CopyGenerator(BaseGenerator):
             metadata.file_format.type,
         )
 
-        select_columns = strategy.build_select_columns(
+        strategy.build_select_columns(
             schema,
         )
 

@@ -18,8 +18,9 @@ sys.path.insert(0, str(script_dir))
 # Change to script directory to ensure relative imports work
 os.chdir(script_dir)
 
-from utils.config import load_config
-from generators.simulation_engine import SimulationEngine
+from utils.config import load_config  # noqa: E402
+from generators.simulation_engine import SimulationEngine  # noqa: E402
+
 
 
 def main():
@@ -31,7 +32,7 @@ def main():
     try:
         # Load configuration
         config = load_config()
-        print(f"✓ Configuration loaded successfully")
+        print("✓ Configuration loaded successfully")
         print(f"  Start Date: {config.get('start_date')}")
         print(f"  Duration: {config.get('days')} days")
         print(f"  Initial Customers: {config.get('customers', {}).get('initial', 10000)}")
@@ -40,9 +41,9 @@ def main():
         
         # Initialize simulation engine (auto-detects Docker vs local paths)
         engine = SimulationEngine(config)
-        print(f"✓ Simulation engine initialized")
+        print("✓ Simulation engine initialized")
         print(f"  Data directory: {engine.raw_data_dir}")
-        print(f"  Partition structure: YYYY/MM/DD\n")
+        print("  Partition structure: YYYY/MM/DD\n")
         
         # Generate initial setup data (master data)
         print("Step 1: Generating initial master data...")
@@ -68,7 +69,7 @@ def main():
         
     except Exception as e:
         print(f"\n{'='*60}")
-        print(f"❌ Error during data generation:")
+        print("❌ Error during data generation:")
         print(f"{'='*60}")
         print(f"{str(e)}\n")
         import traceback

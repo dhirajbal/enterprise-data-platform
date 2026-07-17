@@ -1,6 +1,5 @@
 from datetime import datetime
 
-from ingestion_framework.clients.snowflake_client import SnowflakeClient
 
 from ingestion_framework.models.deployment.deployment_report import (
     DeploymentReport,

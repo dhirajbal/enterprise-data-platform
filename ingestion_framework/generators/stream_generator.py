@@ -1,5 +1,4 @@
 from ingestion_framework.base.base_generator import BaseGenerator
-from ingestion_framework.models.sql_artifact import SQLArtifact
 from ingestion_framework.constants.object_types import STREAM
 
 

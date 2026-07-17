@@ -6,9 +6,6 @@ from ingestion.discovery import (
 
 from ingestion.uploader import (
     upload_file,
-    upload_dataset,
-    upload_dataset_by_date,
-    upload_all,
 )
 
 print("=" * 80)

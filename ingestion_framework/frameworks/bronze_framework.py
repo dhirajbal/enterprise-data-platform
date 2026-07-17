@@ -2,8 +2,6 @@ from ingestion_framework.strategies.ingestion.strategy_factory import (
     IngestionStrategyFactory,
 )
 from ingestion_framework.release.release_context import ReleaseContext
-from ingestion_framework.release import release_context
-from importlib import metadata
 from ingestion_framework.clients.snowflake_client import SnowflakeClient
 
 from ingestion_framework.deployment.deployment_engine import (

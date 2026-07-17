@@ -1,4 +1,3 @@
-from ingestion_framework.manifest import manifest_builder
 from ingestion_framework.manifest.manifest_builder import ManifestBuilder
 from ingestion_framework.manifest.manifest_writer import ManifestWriter
 from ingestion_framework.writer.sql_writer import SQLWriter

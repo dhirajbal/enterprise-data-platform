@@ -1,4 +1,3 @@
-from ingestion_framework.config import settings
 from ingestion_framework.clients.snowflake_client import SnowflakeClient
 from snowflake.connector.errors import ProgrammingError
 
