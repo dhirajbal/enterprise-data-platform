@@ -1,9 +1,11 @@
 name: Deploy Enterprise Data Platform
 
 on:
-  push:
-    branches:
-      - dev
+  workflow_run:
+    workflows:
+      - Enterprise Data Platform CI
+    types:
+      - completed
 
 env:
   AWS_REGION: ap-south-1
@@ -12,6 +14,7 @@ env:
 
 jobs:
   deploy:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
 
     permissions:
