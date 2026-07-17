@@ -7,12 +7,12 @@ variable "image" {
 }
 
 variable "cpu" {
-  type = number
+  type    = number
   default = 1024
 }
 
 variable "memory" {
-  type = number
+  type    = number
   default = 2048
 }
 

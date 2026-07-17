@@ -132,16 +132,22 @@ jobs:
       - name: Run Airflow Init Task
         id: airflow-init
         run: |
-          TASK_ARN=$(aws ecs run-task \
-            --cluster $CLUSTER_NAME \
-            --task-definition $TASK_DEFINITION \
-            --launch-type FARGATE \
-            --network-configuration "awsvpcConfiguration={subnets=[$SUBNETS],securityGroups=[$SECURITY_GROUP],assignPublicIp=DISABLED}" \
-            --query "tasks[0].taskArn" \
-            --output text)
 
-          if [ "$TASK_ARN" = "None" ] || [ -z "$TASK_ARN" ]; then
-            echo "Failed to start Airflow Init task"
+          RESPONSE=$(aws ecs run-task \
+            --cluster "$CLUSTER_NAME" \
+            --task-definition "$TASK_DEFINITION" \
+            --launch-type FARGATE \
+            --network-configuration "awsvpcConfiguration={subnets=[$SUBNETS],securityGroups=[$SECURITY_GROUP],assignPublicIp=ENABLED}")
+
+          echo "$RESPONSE"
+
+          TASK_ARN=$(echo "$RESPONSE" | jq -r '.tasks[0].taskArn')
+
+          if [ "$TASK_ARN" = "null" ] || [ -z "$TASK_ARN" ]; then
+            echo "Task failed to start"
+
+            echo "$RESPONSE"
+
             exit 1
           fi
 
@@ -155,11 +161,34 @@ jobs:
 
       - name: Verify Init Task
         run: |
+
+          echo "================ TASK DETAILS ================"
+
+          aws ecs describe-tasks \
+            --cluster $CLUSTER_NAME \
+            --tasks $TASK_ARN
+
+          echo ""
+
+          echo "================ CONTAINER LOGS ================"
+
           EXIT_CODE=$(aws ecs describe-tasks \
             --cluster $CLUSTER_NAME \
             --tasks $TASK_ARN \
             --query "tasks[0].containers[0].exitCode" \
             --output text)
+
+          STOPPED_REASON=$(aws ecs describe-tasks \
+            --cluster $CLUSTER_NAME \
+            --tasks $TASK_ARN \
+            --query "tasks[0].stoppedReason" \
+            --output text)
+
+          echo "Stopped Reason:"
+          echo "$STOPPED_REASON"
+
+          echo "Exit Code:"
+          echo "$EXIT_CODE"
 
           if [ "$EXIT_CODE" != "0" ]; then
             echo "Airflow init failed."
