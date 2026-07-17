@@ -82,7 +82,7 @@ jobs:
 
       - name: Terraform Init
         working-directory: ${{ inputs.terraform_dir }}
-        run: terraform init
+        run: terraform init -input=false
 
       - name: Terraform Validate
         working-directory: ${{ inputs.terraform_dir }}
@@ -90,7 +90,12 @@ jobs:
 
       - name: Terraform Plan
         working-directory: ${{ inputs.terraform_dir }}
-        run: terraform plan
+        env:
+          TF_VAR_postgres_password: ${{ secrets.POSTGRES_PASSWORD }}
+          TF_VAR_fernet_key: ${{ secrets.FERNET_KEY }}
+          TF_VAR_webserver_secret_key: ${{ secrets.WEBSERVER_SECRET_KEY }}
+        run: |
+          terraform plan -input=false
 
       - name: Terraform Apply
         working-directory: ${{ inputs.terraform_dir }}
