@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - stag
       - dev
 
   # pull_request:

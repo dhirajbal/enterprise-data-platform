@@ -1,0 +1,30 @@
+name: Deploy STAG
+
+on:
+  workflow_run:
+    workflows:
+      - Enterprise Data Platform CI
+
+    types:
+      - completed
+
+jobs:
+  deploy:
+    if: |
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_branch == 'stag'
+
+    uses: ./.github/workflows/deploy.yml
+
+    with:
+      environment: stag
+
+      aws_region: ap-south-1
+
+      ecr_repository: enterprise-data-platform-stag-airflow
+
+      ecs_cluster: enterprise-data-platform-stag
+
+      terraform_dir: terraform/environments/stag
+
+    secrets: inherit

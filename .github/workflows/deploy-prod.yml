@@ -1,0 +1,30 @@
+name: Deploy PROD
+
+on:
+  workflow_run:
+    workflows:
+      - Enterprise Data Platform CI
+
+    types:
+      - completed
+
+jobs:
+  deploy:
+    if: |
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_branch == 'prod'
+
+    uses: ./.github/workflows/deploy.yml
+
+    with:
+      environment: prod
+
+      aws_region: ap-south-1
+
+      ecr_repository: enterprise-data-platform-prod-airflow
+
+      ecs_cluster: enterprise-data-platform-prod
+
+      terraform_dir: terraform/environments/prod
+
+    secrets: inherit
