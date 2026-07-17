@@ -1,0 +1,98 @@
+dataset: customers
+
+layer: bronze
+
+source:
+  type: s3
+  bucket: enterprise-data-platform-dhiraj-dev
+  path: landing/customers/
+  stage_name: RAW_STAGE
+  storage_integration: S3_INT_ENTERPRISE_PLATFORM
+
+target:
+  database: RETAIL_DB
+  schema: BRONZE
+  table_name: CUSTOMERS
+  pipe_name: CUSTOMERS_PIPE
+
+file_format:
+  name: PARQUET_FORMAT
+  type: PARQUET
+  compression: AUTO
+
+load:
+  warehouse: COMPUTE_WH
+  schedule: "USING CRON 0 * * * * UTC"
+  enabled: true
+  task_name: LOAD_CUSTOMERS
+  pattern: ".*customers.*"
+  force: false
+  purge: false
+  size_limit: null
+  validation_mode: null
+  truncate_columns: false
+  on_error: CONTINUE
+  match_by_column_name: CASE_INSENSITIVE
+  mode: COPY
+  auto_ingest: true
+
+# ==========================================================
+# SILVER
+# ==========================================================
+
+silver:
+  enabled: true
+
+  database: RETAIL_DB
+
+  schema: SILVER
+
+  table_name: CUSTOMERS
+
+  stream_name: CUSTOMERS_STREAM
+
+  load_type: INCREMENTAL
+
+  merge:
+    keys:
+      - CUSTOMER_ID
+
+    strategy: SCD1
+
+    update_strategy: ALL
+
+    exclude_columns:
+      - LOAD_TIMESTAMP
+
+    scd2:
+      surrogate_key: CUSTOMER_SK
+
+      surrogate_sequence: CUSTOMER_SK_SEQ
+
+      valid_from: VALID_FROM
+
+      valid_to: VALID_TO
+
+      current_flag: IS_CURRENT
+
+      hash_column: ROW_HASH
+
+  watermark:
+    enabled: true
+
+    database: RETAIL_DB
+
+    schema: METADATA
+
+    table: PIPELINE_WATERMARK
+
+    pipeline_name: CUSTOMERS
+
+    column: LOAD_TIMESTAMP
+
+# ==========================================================
+# GOLD
+# ==========================================================
+
+gold:
+  enabled: false

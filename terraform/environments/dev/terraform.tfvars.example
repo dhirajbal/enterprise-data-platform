@@ -1,0 +1,11 @@
+aws_region = "ap-south-1"
+
+project_name = "enterprise-data-platform"
+
+environment = "dev"
+
+fernet_key = "a56R5MG4qt6w_f7owhxoOJho-KslzXbYoyDoQmGbqZA="
+
+webserver_secret_key = "enterprise-airflow-secret-key-2026-demo"
+
+postgres_password = "ChooseAStrongPassword123!"

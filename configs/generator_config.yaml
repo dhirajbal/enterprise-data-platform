@@ -1,0 +1,30 @@
+seed: 42
+
+start_date: 2026-07-01
+days: 90
+
+customers:
+  initial: 10000
+  daily: 100
+
+products:
+  initial: 1000
+  daily: 5
+
+stores:
+  initial: 100
+
+employees:
+  initial: 150
+
+orders:
+  daily: 2000
+
+order_items:
+  per_order_min: 1
+  per_order_max: 5
+
+bad_data:
+  nulls: 0.02
+  duplicates: 0.01
+  invalid_email: 0.01

@@ -1,0 +1,5 @@
+CREATE STAGE IF NOT EXISTS {{ source.stage_name }}
+
+URL='s3://{{ source.bucket }}/{{ source.path }}'
+
+STORAGE_INTEGRATION={{ source.storage_integration }};

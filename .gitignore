@@ -7,9 +7,12 @@ airflow/logs/*
 airflow/airflow.db
 
 # dbt
-dbt/target/
-dbt/logs/
-dbt/dbt_packages/
+dbt_project/target/
+dbt_project/logs/
+dbt_project/dbt_packages/
+dbt_project/__pycache__/
+env/
+venv/
 
 # Environment
 .env
@@ -18,10 +21,57 @@ dbt/dbt_packages/
 .vscode/
 .idea/
 
+##################################
 # Terraform
+##################################
+
+**/.terraform/*
 *.tfstate
 *.tfstate.*
+*.tfplan
+tfplan
+crash.log
+
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+terraform-provider-*
+modules.json
+
+##################################
+# Sensitive tfvars
+##################################
+
+# terraform.tfvars
+*.auto.tfvars
+
+##################################
+# IDE
+##################################
+
+.vscode/
+.idea/
+
+##################################
+# Python
+##################################
+
+__pycache__/
+*.pyc
+
+##################################
+# macOS
+##################################
+
+.DS_Store
 
 # OS
 .DS_Store
 Thumbs.db
+
+#data
+data
+
+logs

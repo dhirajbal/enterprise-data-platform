@@ -1,0 +1,5 @@
+CREATE OR REPLACE STREAM {{ target.database }}.{{ target.schema }}.STREAM_{{ target.table_name }}
+
+ON TABLE {{ target.database }}.{{ target.schema }}.{{ target.table_name }}
+
+APPEND_ONLY = TRUE;

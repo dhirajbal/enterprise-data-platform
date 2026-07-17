@@ -1,0 +1,27 @@
+apache-airflow-providers-amazon==9.6.1
+apache-airflow-providers-snowflake==6.4.0
+
+boto3==1.39.3
+# snowflake-connector-python==3.16.0
+
+faker==37.4.0
+
+pandas==2.1.4
+numpy==1.26.4
+
+pyarrow==20.0.0
+
+s3fs==2025.5.1
+
+jinja2==3.1.6
+
+PyYAML==6.0.2
+
+astronomer-cosmos==1.10.2
+
+dbt-core==1.11.0
+dbt-snowflake==1.11.0
+
+ruff
+
+psycopg2-binary==2.9.10

@@ -1,0 +1,102 @@
+version: 2
+
+models:
+  - name: int_customers
+    description: Base reusable customer business model.
+
+  - name: int_active_customers
+    description: Active customers only.
+
+  - name: int_customers_latest
+    description: Latest customer record used by downstream marts.
+    columns:
+      - name: CUSTOMER_ID
+        data_type: NUMBER(38,0)
+        description: Business customer identifier.
+        tests:
+          - unique
+          - not_null
+
+      - name: EMAIL
+        data_type: VARCHAR
+
+      - name: CITY
+        data_type: VARCHAR
+
+      - name: STATE
+        data_type: VARCHAR
+
+      - name: COUNTRY
+        data_type: VARCHAR
+
+      - name: LOAD_TIMESTAMP
+        data_type: TIMESTAMP_NTZ
+
+  - name: int_employees
+    columns:
+      - name: EMPLOYEE_ID
+        tests:
+          - not_null
+
+  - name: int_active_employees
+    columns:
+      - name: EMPLOYEE_ID
+        tests:
+          - unique
+
+  - name: int_products
+    columns:
+      - name: PRODUCT_ID
+        tests:
+          - not_null
+
+  - name: int_active_products
+    columns:
+      - name: PRODUCT_ID
+        tests:
+          - unique
+
+  - name: int_stores
+    columns:
+      - name: STORE_ID
+        tests:
+          - unique
+          - not_null
+
+  - name: int_orders
+    columns:
+      - name: ORDER_ID
+        tests:
+          - unique
+          - not_null
+
+  - name: int_order_items
+    columns:
+      - name: ORDER_ITEM_ID
+        tests:
+          - unique
+          - not_null
+
+  - name: int_employees_latest
+    description: Latest employee records.
+    columns:
+      - name: EMPLOYEE_ID
+        tests:
+          - unique
+          - not_null
+
+  - name: int_products_latest
+    description: Latest product records.
+    columns:
+      - name: PRODUCT_ID
+        tests:
+          - unique
+          - not_null
+
+  - name: int_stores_latest
+    description: Latest store records.
+    columns:
+      - name: STORE_ID
+        tests:
+          - unique
+          - not_null

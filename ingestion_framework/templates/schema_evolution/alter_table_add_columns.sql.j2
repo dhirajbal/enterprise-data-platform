@@ -1,0 +1,7 @@
+ALTER TABLE
+{{ target.database }}.{{ target.schema }}.{{ target.table_name }}
+
+{% for column in columns %}
+ADD COLUMN IF NOT EXISTS {{ column.column_name }} {{ column.datatype }}{% if not loop.last %},{% endif %}
+{% endfor %}
+;

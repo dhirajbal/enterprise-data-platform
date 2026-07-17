@@ -1,0 +1,15 @@
+__pycache__
+
+*.pyc
+
+.git
+
+.gitignore
+
+README.md
+
+airflow/logs
+
+dbt/target
+
+dbt/logs

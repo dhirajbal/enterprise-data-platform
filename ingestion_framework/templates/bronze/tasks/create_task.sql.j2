@@ -1,0 +1,25 @@
+CREATE OR REPLACE TASK {{ metadata.load.task_name }}
+
+WAREHOUSE = {{ metadata.load.warehouse }}
+
+SCHEDULE = '{{ metadata.load.schedule }}'
+
+AS
+
+COPY INTO
+
+{{ metadata.target.database }}.
+{{ metadata.target.schema }}.
+{{ metadata.target.table_name }}
+
+FROM @{{ metadata.source.stage_name }}
+
+FILE_FORMAT = (
+
+    FORMAT_NAME={{ metadata.file_format.name }}
+
+)
+
+MATCH_BY_COLUMN_NAME={{ metadata.file_format.match_by_column_name }}
+
+ON_ERROR={{ metadata.file_format.on_error }};

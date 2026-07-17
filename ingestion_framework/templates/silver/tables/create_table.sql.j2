@@ -1,0 +1,15 @@
+CREATE TABLE IF NOT EXISTS
+
+{{ silver.database }}.{{ silver.schema }}.{{ silver.table_name }}
+
+(
+
+{% for column in columns %}
+
+{{ column.name }} {{ column.datatype }},
+
+{% endfor %}
+
+UPDATED_AT TIMESTAMP_NTZ
+
+);

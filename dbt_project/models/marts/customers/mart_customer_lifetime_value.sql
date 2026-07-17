@@ -1,0 +1,19 @@
+SELECT
+
+    CUSTOMER_ID,
+
+    FIRST_NAME,
+
+    LAST_NAME,
+
+    SUM(TOTAL_AMOUNT) AS CUSTOMER_LTV
+
+FROM {{ ref('mart_sales') }}
+
+GROUP BY
+
+CUSTOMER_ID,
+
+FIRST_NAME,
+
+LAST_NAME

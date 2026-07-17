@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: dim_customers
+
+    description: Slowly changing customer dimension.
+
+    columns:
+      - name: CUSTOMER_SK
+
+        description: Surrogate key.
+
+        tests:
+          - unique
+
+          - not_null
+
+      - name: CUSTOMER_ID
+
+      - name: DBT_VALID_FROM
+
+        tests:
+          - not_null
+
+  - name: dim_products
+    description: Slowly changing product dimension.
+
+    columns:
+      - name: PRODUCT_SK
+        tests:
+          - unique
+          - not_null
+
+      - name: PRODUCT_ID
+
+      - name: DBT_VALID_FROM
+        tests:
+          - not_null
+
+  - name: dim_employees
+    description: Slowly changing employee dimension.
+
+    columns:
+      - name: EMPLOYEE_SK
+        tests:
+          - unique
+          - not_null
+
+      - name: EMPLOYEE_ID
+
+      - name: DBT_VALID_FROM
+        tests:
+          - not_null
+
+  - name: dim_stores
+    description: Store dimension.
+    columns:
+      - name: STORE_SK
+        tests:
+          - unique
+          - not_null
+
+      - name: STORE_ID

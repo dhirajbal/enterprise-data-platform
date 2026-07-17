@@ -1,0 +1,27 @@
+MERGE INTO
+    {{ silver.database }}.{{ silver.schema }}.{{ silver.table_name }} AS TARGET
+
+USING
+   {{ merge.source_clause }} AS SOURCE
+
+ON
+
+    {{ merge.join_condition }}
+
+WHEN MATCHED THEN
+
+UPDATE SET
+
+    {{ merge.update_clause }}
+
+WHEN NOT MATCHED THEN
+
+INSERT
+(
+    {{ merge.insert_columns }}
+)
+
+VALUES
+(
+    {{ merge.insert_values }}
+);

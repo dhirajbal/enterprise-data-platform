@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: fact_orders
+    description: High-level fact table for sales orders.
+    columns:
+      - name: ORDER_ID
+        tests:
+          - unique
+          - not_null
+
+      - name: CUSTOMER_SK
+        # tests:
+        #   - relationships:
+        #       to: ref('dim_customers')
+        #       field: CUSTOMER_SK
+
+      - name: STORE_SK
+        # tests:
+        #   - relationships:
+        #       to: ref('dim_stores')
+        #       field: STORE_SK
+
+  - name: fact_order_items
+    description: Order items fact table.
+    columns:
+      - name: ORDER_ITEM_ID
+        tests:
+          - unique
+          - not_null
+
+      - name: PRODUCT_SK
+        # tests:
+        #   - relationships:
+        #       to: ref('dim_products')
+        #       field: PRODUCT_SK

@@ -1,0 +1,1 @@
+{{ build_landing_model('bronze', 'CUSTOMERS') }}

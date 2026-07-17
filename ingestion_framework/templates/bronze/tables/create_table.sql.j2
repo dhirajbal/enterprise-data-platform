@@ -1,0 +1,12 @@
+CREATE OR REPLACE TABLE {{ target.database }}.{{ target.schema }}.{{ target.table_name }}
+(
+
+{% for column in columns %}
+    {{ column.name }} {{ column.datatype }}{% if not loop.last or audit_columns %},{% endif %}
+{% endfor %}
+
+{% for column in audit_columns %}
+    {{ column.name }} {{ column.datatype }}{% if not loop.last %},{% endif %}
+{% endfor %}
+
+);

@@ -1,0 +1,28 @@
+CREATE OR REPLACE PIPE
+{{ target.database }}.{{ target.schema }}.{{ target.pipe_name }}
+
+{% if load.auto_ingest %}
+AUTO_INGEST = TRUE
+{% endif %}
+
+{% if load.notification_integration %}
+INTEGRATION = '{{ load.notification_integration }}'
+{% endif %}
+
+AS
+
+COPY INTO
+{{ target.database }}.{{ target.schema }}.{{ target.table_name }}
+FROM {{ source.stage_path }}
+FILE_FORMAT = (
+    FORMAT_NAME = {{ file_format.name }}
+)
+MATCH_BY_COLUMN_NAME = {{ load.match_by_column_name }}
+{% if include_metadata %}
+INCLUDE_METADATA = (
+{%- for column, metadata in include_metadata.items() %}
+    {{ column }} = {{ metadata }}{{ "," if not loop.last }}
+{%- endfor %}
+)
+{% endif %}
+ON_ERROR = '{{ load.on_error }}';

@@ -1,0 +1,21 @@
+SELECT
+
+    STORE_NAME,
+
+    CITY,
+
+    STATE,
+
+    COUNT(DISTINCT ORDER_ID) AS TOTAL_ORDERS,
+
+    SUM(TOTAL_AMOUNT) AS SALES
+
+FROM {{ ref('mart_sales') }}
+
+GROUP BY
+
+STORE_NAME,
+
+CITY,
+
+STATE

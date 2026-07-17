@@ -1,0 +1,37 @@
+version: 2
+
+sources:
+  - name: bronze
+
+    database: RETAIL_DB
+
+    schema: BRONZE
+
+    tables:
+      - name: CUSTOMERS
+
+        description: Customer data loaded from Bronze layer
+
+        config:
+          loaded_at_field: LOAD_TIMESTAMP
+
+          freshness:
+            warn_after:
+              count: 2
+
+              period: hour
+
+            error_after:
+              count: 6
+
+              period: hour
+
+      - name: EMPLOYEES
+
+      - name: PRODUCTS
+
+      - name: STORES
+
+      - name: ORDERS
+
+      - name: ORDER_ITEMS
