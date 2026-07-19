@@ -30,6 +30,12 @@ locals {
 
     AIRFLOW_HOME = "/opt/airflow"
 
+
+    AIRFLOW_ADMIN_USERNAME  = "admin"
+    AIRFLOW_ADMIN_PASSWORD  = var.airflow_admin_password
+    AIRFLOW_ADMIN_FIRSTNAME = "Admin"
+    AIRFLOW_ADMIN_LASTNAME  = "User"
+    AIRFLOW_ADMIN_EMAIL     = "admin@example.com"
   }
 
 }

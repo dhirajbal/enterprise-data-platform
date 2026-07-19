@@ -94,6 +94,7 @@ jobs:
           TF_VAR_postgres_password: ${{ secrets.POSTGRES_PASSWORD }}
           TF_VAR_fernet_key: ${{ secrets.FERNET_KEY }}
           TF_VAR_webserver_secret_key: ${{ secrets.WEBSERVER_SECRET_KEY }}
+          TF_VAR_airflow_admin_password: ${{ secrets.AIRFLOW_ADMIN_PASSWORD }}
         run: |
           terraform plan -input=false
 
@@ -103,6 +104,7 @@ jobs:
           TF_VAR_postgres_password: ${{ secrets.POSTGRES_PASSWORD }}
           TF_VAR_fernet_key: ${{ secrets.FERNET_KEY }}
           TF_VAR_webserver_secret_key: ${{ secrets.WEBSERVER_SECRET_KEY }}
+          TF_VAR_airflow_admin_password: ${{ secrets.AIRFLOW_ADMIN_PASSWORD }}
         run: |
           terraform apply \
           -input=false \
@@ -161,9 +163,22 @@ jobs:
 
       - name: Wait for Init Task
         run: |
-          aws ecs wait tasks-stopped \
-            --cluster $CLUSTER_NAME \
-            --tasks $TASK_ARN
+          for i in {1..30}; do
+
+            STATUS=$(aws ecs describe-tasks \
+                --cluster "$CLUSTER_NAME" \
+                --tasks "$TASK_ARN" \
+                --query "tasks[0].lastStatus" \
+                --output text)
+
+            echo "Task Status: $STATUS"
+
+            if [ "$STATUS" = "STOPPED" ]; then
+                break
+            fi
+
+            sleep 10
+          done
 
       - name: Print Task Details after waiting for tasks to stop
         run: |
@@ -174,36 +189,44 @@ jobs:
       - name: Verify Init Task
         run: |
 
-          echo "================ TASK DETAILS ================"
+          TASK=$(aws ecs describe-tasks \
+            --cluster "$CLUSTER_NAME" \
+            --tasks "$TASK_ARN")
 
-          aws ecs describe-tasks \
-            --cluster $CLUSTER_NAME \
-            --tasks $TASK_ARN
+          echo "$TASK"
 
-          echo ""
+          EXIT_CODE=$(echo "$TASK" | jq -r '.tasks[0].containers[0].exitCode')
 
-          echo "================ CONTAINER LOGS ================"
+          STOPPED_REASON=$(echo "$TASK" | jq -r '.tasks[0].stoppedReason')
 
-          EXIT_CODE=$(aws ecs describe-tasks \
-            --cluster $CLUSTER_NAME \
-            --tasks $TASK_ARN \
-            --query "tasks[0].containers[0].exitCode" \
-            --output text)
+          CONTAINER_REASON=$(echo "$TASK" | jq -r '.tasks[0].containers[0].reason')
 
-          STOPPED_REASON=$(aws ecs describe-tasks \
-            --cluster $CLUSTER_NAME \
-            --tasks $TASK_ARN \
-            --query "tasks[0].stoppedReason" \
-            --output text)
-
-          echo "Stopped Reason:"
+          echo "Stopped reason:"
           echo "$STOPPED_REASON"
 
-          echo "Exit Code:"
+          echo "Container reason:"
+          echo "$CONTAINER_REASON"
+
+          echo "Exit code:"
           echo "$EXIT_CODE"
 
+          LOG_GROUP="/ecs/enterprise-data-platform/dev/airflow"
+
+          LOG_STREAM=$(aws logs describe-log-streams \
+            --log-group-name "$LOG_GROUP" \
+            --order-by LastEventTime \
+            --descending \
+            --max-items 1 \
+            --query 'logStreams[0].logStreamName' \
+            --output text)
+
+          echo "Latest Log Stream: $LOG_STREAM"
+
+          aws logs get-log-events \
+            --log-group-name "$LOG_GROUP" \
+            --log-stream-name "$LOG_STREAM"
+
           if [ "$EXIT_CODE" != "0" ]; then
-            echo "Airflow init failed."
             exit 1
           fi
 
