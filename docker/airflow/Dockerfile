@@ -20,3 +20,5 @@ COPY docker/airflow/init-airflow.sh /init-airflow.sh
 USER root
 
 RUN chmod +x /init-airflow.sh
+
+USER airflow

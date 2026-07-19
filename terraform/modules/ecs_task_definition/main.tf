@@ -51,6 +51,9 @@ resource "aws_ecs_task_definition" "this" {
           }
         }
       },
+      var.entry_point != null ? {
+        entryPoint = var.entry_point
+      } : {},
       length(var.port_mappings) > 0 ? { portMappings = var.port_mappings } : {},
       var.health_check != null ? { healthCheck = var.health_check } : {}
     )

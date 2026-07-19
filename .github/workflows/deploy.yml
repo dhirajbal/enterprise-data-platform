@@ -160,6 +160,7 @@ jobs:
           aws ecs describe-tasks \
             --cluster "$CLUSTER_NAME" \
             --tasks "$TASK_ARN"
+            --output json
 
       - name: Wait for Init Task
         run: |
@@ -185,6 +186,7 @@ jobs:
           aws ecs describe-tasks \
             --cluster "$CLUSTER_NAME" \
             --tasks "$TASK_ARN"
+            --output json
 
       - name: Verify Init Task
         run: |

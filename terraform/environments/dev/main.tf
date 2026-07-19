@@ -78,6 +78,11 @@ module "init_task" {
 
   family = "airflow-init"
 
+  entry_point = [
+    "/bin/bash",
+    "-c"
+  ]
+
   command = [
     "/init-airflow.sh"
   ]

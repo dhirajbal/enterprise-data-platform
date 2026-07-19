@@ -123,3 +123,8 @@ variable "docker_labels" {
   default = {}
 
 }
+
+variable "entry_point" {
+  type    = list(string)
+  default = null
+}
