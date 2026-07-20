@@ -125,7 +125,7 @@ jobs:
 
           echo "TASK_DEFINITION=$(terraform output -raw airflow_init_task_definition)" >> $GITHUB_ENV
 
-          SUBNETS=$(terraform output -json private_subnets | jq -r 'join(",")')
+          SUBNETS=$(terraform output -json public_subnets | jq -r 'join(",")')
 
           echo "SUBNETS=$SUBNETS" >> $GITHUB_ENV
 
@@ -220,13 +220,15 @@ jobs:
             --descending \
             --max-items 1 \
             --query 'logStreams[0].logStreamName' \
-            --output text)
+            --output text 2>/dev/null || echo "None")
 
           echo "Latest Log Stream: $LOG_STREAM"
 
-          aws logs get-log-events \
-            --log-group-name "$LOG_GROUP" \
-            --log-stream-name "$LOG_STREAM"
+          if [ "$LOG_STREAM" != "None" ] && [ -n "$LOG_STREAM" ]; then
+            aws logs get-log-events \
+              --log-group-name "$LOG_GROUP" \
+              --log-stream-name "$LOG_STREAM" || true
+          fi
 
           if [ "$EXIT_CODE" != "0" ]; then
             exit 1

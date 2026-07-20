@@ -18,6 +18,11 @@ output "private_subnets" {
   value = module.networking.private_subnet_ids
 }
 
+output "public_subnets" {
+  value = module.networking.public_subnet_ids
+}
+
+
 output "ecr_repository_url" {
   value = module.ecr.repository_url
 }
